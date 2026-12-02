@@ -29,7 +29,7 @@ This SDK serves as software reference implementations for integrating [STSELib](
 |                        |   |                             |                               |   |
 |       MIDDLEWARE       |   |            STSELib          |       STM32Cryptolib          |   |
 |                        |   |                             |           (CMOX)              |   |
-|                        |   |                             |                               |   |
+|                        |   |                             |      or mbedTLS (03_TLS)      |   |
 |                        |   +-------------------------------------------------------------+   |
 |                        |                                                                     |
 |========================|=====================================================================|
@@ -57,7 +57,7 @@ The following hardware (HW) and software (SW) prerequisites are required to work
     - [Keil uVision 5.37](https://www.st.com/en/partner-products-and-services/arm-keil-mdk.html)  
     - [IAR EWARM 9.40.1](https://www.st.com/en/partner-products-and-services/iar-embedded-workbench-for-arm.html)
 
-  - [X-CUBE-CRYPTOLIB 4.5.0](https://www.st.com/en/embedded-software/x-cube-cryptolib.html)
+  - [X-CUBE-CRYPTOLIB 4.5.0](https://www.st.com/en/embedded-software/x-cube-cryptolib.html) (all examples except `03_TLS`, which uses the [Mbed TLS](https://github.com/Mbed-TLS/mbedtls) submodule instead)
   - A serial terminal, such as [Tera Term](https://teratermproject.github.io/) or [PuTTY](https://www.putty.org/), to view example output
 
 ## Getting Started
@@ -72,7 +72,7 @@ The steps below use STM32CubeIDE and the `01_Echo_loop` example to check communi
 
 ### 2. Clone the Repository
 
-The SDK uses Git submodules for `Middleware/STSELib`, `stse-host-platform`, and `stse-crypto-platform`. Clone the repository with its dependencies:
+The SDK uses Git submodules for `Middleware/STSELib`, `Middleware/mbedtls`, `stse-host-platform`, and `stse-crypto-platform`. Clone the repository with its dependencies:
 
 ```sh
 git clone --recurse-submodules https://github.com/STMicroelectronics/stsafe-a-sdk.git
@@ -90,6 +90,9 @@ Use Git rather than GitHub's **Download ZIP** option, which does not include the
 ### 3. Install STM32 Cryptographic Library (CMOX)
 
 CMOX is distributed separately and is not included in this repository. Install it before building a project:
+
+> [!IMPORTANT]
+> The CMOX examples need the `stse-crypto-platform` submodule on its `STM32_Cryptographic` branch. On this branch of the SDK, the submodule records the mbedTLS cryptographic platform used by `03_TLS`: switch it as described in [Cryptographic platform selection](Applications/Projects/03_TLS/README.md#cryptographic-platform-selection).
 
 1. Download **X-CUBE-CRYPTOLIB v4.5.0** from [STMicroelectronics](https://www.st.com/en/embedded-software/x-cube-cryptolib.html) and extract the archive.
 2. Locate `STM32CubeExpansion_Crypto_V4.5.0/Middlewares/ST/STM32_Cryptographic/` in the extracted package.
@@ -173,6 +176,12 @@ The numeric prefix indicates dependencies between example groups:
 | `04` | None (configuration examples) |
 | `05` | `02` and `04` |
 
+Examples of the next groups include:
+
+| Example | Purpose |
+| --- | --- |
+| [03_TLS](Applications/Projects/03_TLS) | TLS 1.3 client with mbedTLS: device certificate, signature and random numbers from the STSAFE-A120, test server on the same STM32 |
+
 Configuration and provisioning examples change device settings or keys. Read the selected example's source and any accompanying README before running it, and follow the [project dependency guide](Applications/Projects/ReadMe.md) rather than running all examples indiscriminately.
 
 ## Repository Structure
@@ -184,7 +193,8 @@ stsafe-a-sdk/
 |   `-- Projects/               # Example projects and IDE configurations
 |-- Middleware/
 |   |-- STM32_Cryptographic/    # CMOX library (install separately)
-|   `-- STSELib/                # Secure element library (Git submodule)
+|   |-- STSELib/                # Secure element library (Git submodule)
+|   `-- mbedtls/                # Mbed TLS 3.6.8, used by 03_TLS (Git submodule)
 |-- stse-crypto-platform/       # Cryptographic adaptation layer (Git submodule)
 `-- stse-host-platform/         # Host hardware adaptation layer (Git submodule)
 ```
