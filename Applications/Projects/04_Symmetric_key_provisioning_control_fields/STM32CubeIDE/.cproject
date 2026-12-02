@@ -85,7 +85,7 @@
 						</toolChain>
 					</folderInfo>
 					<sourceEntries>
-						<entry excluding="stse-host-platform/Core/CMSIS/Device/ST/STM32L4xx/Source/arm|stse-host-platform/Core/CMSIS/Device/ST/STM32L4xx/Source/iar|Middleware/STM32_Cryptographic/legacy_v3" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name=""/>
+						<entry excluding="stse-host-platform/Core/CMSIS/Device/ST/STM32L4xx/Source/arm|stse-host-platform/Core/CMSIS/Device/ST/STM32L4xx/Source/iar|Middleware/STM32_Cryptographic/legacy_v3|Middleware/mbedtls" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name=""/>
 					</sourceEntries>
 				</configuration>
 			</storageModule>
@@ -172,7 +172,7 @@
 						</toolChain>
 					</folderInfo>
 					<sourceEntries>
-						<entry excluding="stse-host-platform/Core/CMSIS/Device/ST/STM32L4xx/Source/arm|stse-host-platform/Core/CMSIS/Device/ST/STM32L4xx/Source/iar|Middleware/STM32_Cryptographic/legacy_v3" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name=""/>
+						<entry excluding="stse-host-platform/Core/CMSIS/Device/ST/STM32L4xx/Source/arm|stse-host-platform/Core/CMSIS/Device/ST/STM32L4xx/Source/iar|Middleware/STM32_Cryptographic/legacy_v3|Middleware/mbedtls" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name=""/>
 					</sourceEntries>
 				</configuration>
 			</storageModule>

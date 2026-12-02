@@ -6,4 +6,8 @@
 	url = https://github.com/STMicroelectronics/stse-host-platforms.git
 [submodule "stse-crypto-platform"]
 	path = stse-crypto-platform
-	url = https://github.com/STMicroelectronics/stse-crypto-platforms.git
+	url = https://github.com/Nylio-prog/stse-crypto-platforms.git
+	branch = mbedTLS
+[submodule "Middleware/mbedtls"]
+	path = Middleware/mbedtls
+	url = https://github.com/Mbed-TLS/mbedtls.git
